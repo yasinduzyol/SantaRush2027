@@ -1,0 +1,17 @@
+{
+  "name": "Santa Rush 2027 — Yılbaşı Hediye Operasyonu",
+  "short_name": "Santa Rush 2027",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#070b1e",
+  "theme_color": "#070b1e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+marketing_videos/_tmp/
+.DS_Store
+*.log
+.idea/
+android/.gradle/
+android/app/build/
+android/build/
+ios/App/Pods/
+ios/App/build/
