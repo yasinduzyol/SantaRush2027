@@ -1,15 +1,17 @@
 workflows:
   android-release:
-    name: Santa Rush 2027 Android Build
+    name: SantaRush2027 Android Build
     max_build_duration: 30
     instance_type: linux_x2
+    environment:
+      node: latest
     scripts:
-      - name: Install & Build Web
+      - name: Install and build web
         script: |
           npm ci
           npm run build
           npx cap sync android
-      - name: Build Android AAB & APK
+      - name: Build Android AAB and APK
         script: |
           cd android
           ./gradlew bundleRelease assembleRelease
@@ -18,21 +20,34 @@ workflows:
       - android/app/build/outputs/**/*.apk
 
   ios-release:
-    name: Santa Rush 2027 iOS Build
-    max_build_duration: 45
+    name: SantaRush2027 iOS Release
+    max_build_duration: 60
     instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: habit_quest
     environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.yddigital.santarush2027
+      node: latest
       xcode: latest
-      cocoapods: default
     scripts:
-      - name: Install & Build Web
+      - name: Install dependencies and build web
         script: |
           npm ci
           npm run build
           npx cap sync ios
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles
       - name: Build iOS IPA
         script: |
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -archivePath build/App.xcarchive archive
-          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportPath build/ipa -exportOptionsPlist ios/App/exportOptions.plist
+          xcode-project build-ipa \
+            --project "ios/App/App.xcodeproj" \
+            --scheme "App"
     artifacts:
-      - build/ipa/*.ipa
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
