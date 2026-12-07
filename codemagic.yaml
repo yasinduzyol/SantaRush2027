@@ -47,6 +47,7 @@ workflows:
       - name: Build Android AAB and APK
         script: |
           cd android
+          chmod +x gradlew
           ./gradlew bundleRelease assembleRelease
     artifacts:
       - android/app/build/outputs/**/*.aab
