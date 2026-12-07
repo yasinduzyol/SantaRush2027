@@ -9,3 +9,9 @@ android/app/build/
 android/build/
 ios/App/Pods/
 ios/App/build/
+
+*.mobileprovision
+*.p12
+*.p8
+*.cer
+*.key
